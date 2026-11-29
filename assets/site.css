@@ -1,0 +1,24 @@
+/* arikfr.com — shared base styles */
+:root {
+  --bg: #fbfaf7;
+  --fg: #1b1d1a;
+  --muted: #6a6e66;
+  --line: #e4e2db;
+  --accent: #2f6b3a;
+  --max: 640px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111311; --fg: #e9ece6; --muted: #9aa096; --line: #2a2e29; --accent: #b6e86a; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
