@@ -116,7 +116,7 @@
     '.SS.KKKKK.SS.',
     '.S...SSS...S.'
   ], FLAMES = [['.....CCC.....', '......C......'], ['......C......', '.............']];
-  var ship = { x: 0, dir: 1, shake: 0 }, started = false, done = false, down = 0, away = 0;
+  var ship = { x: 0, dir: 1, shake: 0 }, lane = { l: 30, r: 300 }, started = false, done = false, down = 0, away = 0;
 
   // --- Turn the page into targets: letters, words and links --------------------
   function add(el, link) { targets.push({ el: el, link: link, state: 0, rect: null, piece: null }); }
@@ -136,11 +136,15 @@
   document.querySelectorAll('.links a').forEach(function (a) { add(a, true); });
 
   function measure() {
+    // The ship patrols only under the content: from the first target's left edge to the last one's right edge.
+    var l = Infinity, rt = -Infinity;
     targets.forEach(function (t) {
-      if (t.state !== 0) return;
       var r = t.el.getBoundingClientRect();
-      t.rect = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+      if (r.left < l) l = r.left;
+      if (r.right > rt) rt = r.right;
+      if (t.state === 0) t.rect = { l: r.left, t: r.top, r: r.right, b: r.bottom };
     });
+    lane.l = Math.max(26, l + 6); lane.r = Math.max(lane.l + 40, Math.min(W - 26, rt - 6));
     dirty = false;
   }
   function box(t) {
@@ -190,9 +194,9 @@
     var i, j, t, b;
     if (dirty) measure();
     if (!reduce) {
-      ship.x += ship.dir * Math.max(190, W / 4.2) * dt;
-      if (ship.x > W - 30) { ship.x = W - 30; ship.dir = -1; }
-      if (ship.x < 30) { ship.x = 30; ship.dir = 1; }
+      ship.x += ship.dir * Math.max(120, Math.min(230, (lane.r - lane.l) / 4)) * dt;
+      if (ship.x >= lane.r) { ship.x = lane.r; ship.dir = -1; }
+      if (ship.x <= lane.l) { ship.x = lane.l; ship.dir = 1; }
     }
     if (ship.shake > 0) ship.shake -= dt;
 
@@ -269,7 +273,6 @@
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ship.x = Math.max(30, Math.min(W - 30, ship.x || W / 2));
     dirty = true;
   }
   function readColors() {
@@ -285,7 +288,7 @@
     if (e.code === 'Space' && !e.target.closest('a, button')) { e.preventDefault(); shoot(); }
     if (e.key === 'Escape' && started) reset();
   });
-  if (reduce) window.addEventListener('pointermove', function (e) { ship.x = Math.max(30, Math.min(W - 30, e.clientX)); });
+  if (reduce) window.addEventListener('pointermove', function (e) { ship.x = Math.max(lane.l, Math.min(lane.r, e.clientX)); });
   resetBtn.addEventListener('click', reset);
   document.getElementById('reset2').addEventListener('click', reset);
   window.addEventListener('resize', resize);
