@@ -19,7 +19,6 @@
 .hero h1 { font-size: clamp(36px, 6vw, 56px); margin: 24px 0 8px; font-weight: 800; letter-spacing: -0.02em; }
 .hero .sub { font-size: clamp(19px, 2.6vw, 23px); color: var(--muted); margin: 0 auto 28px; max-width: 34ch; }
 .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--fg); color: var(--bg); padding: 14px 24px; border-radius: 999px; font-weight: 600; text-decoration: none; }
-.cta.soon { background: var(--deep); color: var(--lime); cursor: default; }
 .req { display: block; margin-top: 14px; font-size: 14px; color: var(--muted); }
 
 /* Screenshots: swap files in /running-widgets/images/ (keep names) or edit the <figure> list. */
